@@ -1,0 +1,113 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      font-family: 'Oswald', sans-serif;
+    }
+    .e5-bg {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      object-fit: cover;
+    }
+    .e5-card {
+      position: absolute;
+      left: 150px;
+      top: 420px;
+      width: 780px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .e5-logo {
+      width: 340px;
+      height: auto;
+      margin-bottom: 26px;
+    }
+    .e5-eyebrow {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: #ffd300;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+    .e5-headline {
+      font-family: 'Oswald', sans-serif;
+      font-size: 136px;
+      font-weight: 700;
+      line-height: 0.95;
+      color: #ffd300;
+      text-transform: uppercase;
+      text-shadow: 0 10px 30px rgba(0, 0, 0, 0.75);
+      margin-bottom: 18px;
+    }
+    .e5-sub {
+      font-family: 'Oswald', sans-serif;
+      font-size: 56px;
+      font-weight: 700;
+      line-height: 1.08;
+      color: #ffffff;
+      text-transform: uppercase;
+      margin-bottom: 34px;
+    }
+    .e5-pill {
+      background: #ffd300;
+      color: #000000;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 14px 28px;
+      border-radius: 10px;
+      margin-bottom: 36px;
+    }
+    .e5-footer {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 25px;
+      font-weight: 600;
+      line-height: 1.45;
+      color: #ffffff;
+      opacity: 0.92;
+    }
+    .e5-footer-sub {
+      font-size: 23px;
+      font-weight: 500;
+      color: #ffd300;
+      opacity: 0.95;
+    }
+  </style>
+
+  <div id="root" data-composition-id="escena5_endcard" data-width="1080" data-height="1920">
+    <img id="e5-bg" class="e5-bg" src="assets/endcard_bg.jpg" data-layout-allow-overflow />
+
+    <div class="e5-card" data-layout-allow-overlap>
+      <img id="e5-logo" class="e5-logo" src="assets/logo_bm.png" />
+      <div id="e5-eye" class="e5-eyebrow">15 DE DICIEMBRE · DÍA DEL CAMIONERO</div>
+      <div id="e5-hl" class="e5-headline" data-var-text="endHeadline">¡FELIZ DÍA!</div>
+      <div id="e5-sub" class="e5-sub" data-var-text="endSub">A NUESTRO EQUIPO DE LOGÍSTICA</div>
+      <div id="e5-pill" class="e5-pill" data-var-text="endPill">GRACIAS POR MOVER A B&amp;M TODOS LOS DÍAS</div>
+      <div id="e5-foot" class="e5-footer">
+        • B&amp;M Neumáticos<br />
+        <span class="e5-footer-sub">Corral de Bustos (Casa Central) · Rosario y Zona</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo('#e5-logo', { opacity: 0, y: -18, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.28, ease: 'power3.out' }, 0.05);
+    tl.fromTo('#e5-eye', { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.22, ease: 'power3.out' }, 0.16);
+    tl.fromTo('#e5-hl', { opacity: 0, scale: 0.86, y: 18 }, { opacity: 1, scale: 1, y: 0, duration: 0.3, ease: 'back.out(1.4)' }, 0.24);
+    tl.fromTo('#e5-sub', { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.24, ease: 'power3.out' }, 0.42);
+    tl.fromTo('#e5-pill', { opacity: 0, scaleX: 0.6 }, { opacity: 1, scaleX: 1, duration: 0.26, ease: 'power3.out' }, 0.58);
+    tl.fromTo('#e5-foot', { opacity: 0, y: 10 }, { opacity: 0.9, y: 0, duration: 0.22, ease: 'power2.out' }, 0.75);
+    window.__timelines['escena5_endcard'] = tl;
+  </script>
+</template>

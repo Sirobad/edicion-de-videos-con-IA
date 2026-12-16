@@ -1,0 +1,71 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      font-family: 'Oswald', sans-serif;
+    }
+    .e4-img {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      object-fit: cover;
+    }
+    .e4-scrim-top {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 700px;
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.82) 0%, rgba(0, 0, 0, 0.38) 58%, rgba(0, 0, 0, 0) 100%);
+    }
+    .e4-header {
+      position: absolute;
+      left: 100px;
+      top: 295px;
+      width: 780px;
+    }
+    .e4-eyebrow {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: #ffd300;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .e4-title {
+      font-family: 'Oswald', sans-serif;
+      font-size: 88px;
+      font-weight: 700;
+      line-height: 0.98;
+      color: #ffffff;
+      text-transform: uppercase;
+      text-shadow: 0 6px 24px rgba(0, 0, 0, 0.78);
+    }
+    .e4-accent {
+      color: #ffd300;
+    }
+  </style>
+
+  <div id="root" data-composition-id="escena4_compromiso" data-width="1080" data-height="1920">
+    <img id="e4-bg" class="e4-img" src="assets/foto_camioneta_2.jpg" data-layout-allow-overflow />
+    <div class="e4-scrim-top" data-layout-allow-overlap></div>
+
+    <div id="e4-hdr" class="e4-header" data-layout-allow-overlap>
+      <div class="e4-eyebrow">— GRACIAS EQUIPO</div>
+      <div class="e4-title">
+        POR EL COMPROMISO<br /><span class="e4-accent">DE SIEMPRE</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo('#e4-bg', { scale: 1.02 }, { scale: 1.1, duration: 1.78, ease: 'none' }, 0);
+    tl.fromTo('#e4-hdr', { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.22, ease: 'power3.out' }, 0.05);
+    window.__timelines['escena4_compromiso'] = tl;
+  </script>
+</template>

@@ -1,0 +1,27 @@
+# Binarios, cachés y dependencias pesadas
+.remotion/
+node_modules/
+**/.hyperframes/
+**/.cache/
+*.log
+
+# Material crudo y exportaciones pesadas (se mantiene la estructura de carpetas)
+Material crudo/*
+!Material crudo/.gitkeep
+Exportaciones/*
+!Exportaciones/.gitkeep
+
+# Videos MP4 pesados de referencias (re-descargables desde Referencias/referencias_urls.txt)
+Referencias/*.mp4
+Referencias/*.mov
+Referencias/*.mkv
+
+# Media pesada dentro de proyectos (se conservan las plantillas HTML/CSS/JS y los logos)
+Proyectos/**/assets/*.mp4
+Proyectos/**/assets/*.mov
+Proyectos/**/assets/*.wav
+Proyectos/**/assets/*.mp3
+Proyectos/**/assets/*.jpg
+Proyectos/**/assets/*.jpeg
+Proyectos/**/assets/*.heic
+!Proyectos/**/assets/logo_*.png

@@ -1,0 +1,119 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      font-family: 'Oswald', sans-serif;
+    }
+    .e2-scrim-top {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 680px;
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.80) 0%, rgba(0, 0, 0, 0.35) 60%, rgba(0, 0, 0, 0) 100%);
+    }
+    .e2-header {
+      position: absolute;
+      left: 100px;
+      top: 295px;
+      width: 780px;
+    }
+    .e2-eyebrow {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: #ffd300;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .e2-title {
+      font-family: 'Oswald', sans-serif;
+      font-size: 86px;
+      font-weight: 700;
+      line-height: 0.98;
+      color: #ffffff;
+      text-transform: uppercase;
+      text-shadow: 0 6px 24px rgba(0, 0, 0, 0.78);
+    }
+    .e2-accent {
+      color: #ffd300;
+    }
+    .e2-checklist {
+      position: absolute;
+      left: 100px;
+      top: 900px;
+      width: 740px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .e2-item {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      background: rgba(0, 0, 0, 0.56);
+      padding: 14px 24px;
+      border-radius: 14px;
+      border-left: 5px solid #ffd300;
+    }
+    .e2-check {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #ffd300;
+      color: #000000;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 28px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .e2-label {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 34px;
+      font-weight: 700;
+      color: #ffffff;
+      text-shadow: 0 3px 12px rgba(0, 0, 0, 0.85);
+    }
+  </style>
+
+  <div id="root" data-composition-id="escena2_equipo" data-width="1080" data-height="1920">
+    <div class="e2-scrim-top" data-layout-allow-overlap></div>
+
+    <div id="e2-hdr" class="e2-header" data-layout-allow-overlap>
+      <div class="e2-eyebrow">— EQUIPO DE LOGÍSTICA</div>
+      <div class="e2-title">
+        A LOS QUE LA MUEVEN<br /><span class="e2-accent">TODOS LOS DÍAS</span>
+      </div>
+    </div>
+
+    <div class="e2-checklist" data-layout-allow-overlap>
+      <div id="e2-it1" class="e2-item">
+        <div class="e2-check">✓</div>
+        <div class="e2-label">Descargando cada camión</div>
+      </div>
+      <div id="e2-it2" class="e2-item">
+        <div class="e2-check">✓</div>
+        <div class="e2-label">Controlando cada medida</div>
+      </div>
+      <div id="e2-it3" class="e2-item">
+        <div class="e2-check">✓</div>
+        <div class="e2-label">Haciendo que todo llegue</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo('#e2-hdr', { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.25, ease: 'power3.out' }, 0.1);
+    tl.fromTo('#e2-it1', { opacity: 0, x: -36 }, { opacity: 1, x: 0, duration: 0.24, ease: 'power3.out' }, 1.0);
+    tl.fromTo('#e2-it2', { opacity: 0, x: -36 }, { opacity: 1, x: 0, duration: 0.24, ease: 'power3.out' }, 2.4);
+    tl.fromTo('#e2-it3', { opacity: 0, x: -36 }, { opacity: 1, x: 0, duration: 0.24, ease: 'power3.out' }, 3.8);
+    window.__timelines['escena2_equipo'] = tl;
+  </script>
+</template>

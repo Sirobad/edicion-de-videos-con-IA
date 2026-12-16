@@ -1,0 +1,111 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      font-family: 'Oswald', sans-serif;
+    }
+    .s2-scrim-top {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 760px;
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.84) 0%, rgba(0, 0, 0, 0.42) 58%, rgba(0, 0, 0, 0) 100%);
+    }
+    .s2-scrim-bot {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 1080px;
+      height: 620px;
+      background: linear-gradient(0deg, rgba(0, 0, 0, 0.76) 0%, rgba(0, 0, 0, 0) 100%);
+    }
+    .s2-header {
+      position: absolute;
+      left: 100px;
+      top: 295px;
+      width: 780px;
+    }
+    .s2-eyebrow {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: #ffd300;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .s2-title {
+      font-family: 'Oswald', sans-serif;
+      font-size: 92px;
+      font-weight: 700;
+      line-height: 0.98;
+      color: #ffffff;
+      text-transform: uppercase;
+      text-shadow: 0 6px 24px rgba(0, 0, 0, 0.8);
+    }
+    .s2-accent {
+      color: #ffd300;
+    }
+    .s2-pill-wrap {
+      position: absolute;
+      left: 140px;
+      top: 1125px;
+      width: 800px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+    .s2-pill {
+      background: #ffd300;
+      color: #000000;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 14px 30px;
+      border-radius: 10px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+    }
+    .s2-subline {
+      font-family: 'Oswald', sans-serif;
+      font-size: 52px;
+      font-weight: 700;
+      line-height: 1.08;
+      text-align: center;
+      color: #ffffff;
+      text-transform: uppercase;
+      -webkit-text-stroke: 3px #000000;
+      paint-order: stroke fill;
+      text-shadow: 0 6px 18px rgba(0, 0, 0, 0.9);
+    }
+  </style>
+
+  <div id="root" data-composition-id="s2_galpon" data-width="1080" data-height="1920">
+    <div class="s2-scrim-top" data-layout-allow-overlap></div>
+    <div class="s2-scrim-bot" data-layout-allow-overlap></div>
+
+    <div id="s2-hdr" class="s2-header" data-layout-allow-overlap>
+      <div class="s2-eyebrow">— STOCK REAL EN GALPÓN</div>
+      <div class="s2-title">
+        LLEGÓ STOCK NUEVO<br /><span class="s2-accent">AUTOS · SUV · PICKUPS</span>
+      </div>
+    </div>
+
+    <div id="s2-bot" class="s2-pill-wrap" data-layout-allow-overlap>
+      <div class="s2-pill">ENTREGA INMEDIATA · RODADOS 14 A 18</div>
+      <div class="s2-subline">MIRÁ LAS MEDIDAS QUE INGRESARON</div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo('#s2-hdr', { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.24, ease: 'power3.out' }, 0.05);
+    tl.fromTo('#s2-bot', { opacity: 0, y: 24, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.26, ease: 'power3.out' }, 0.45);
+    window.__timelines['s2_galpon'] = tl;
+  </script>
+</template>

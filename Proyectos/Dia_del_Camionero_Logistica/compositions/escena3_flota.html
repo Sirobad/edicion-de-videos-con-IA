@@ -1,0 +1,103 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      font-family: 'Oswald', sans-serif;
+    }
+    .e3-img {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      object-fit: cover;
+    }
+    .e3-scrim-top {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 700px;
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.82) 0%, rgba(0, 0, 0, 0.38) 58%, rgba(0, 0, 0, 0) 100%);
+    }
+    .e3-scrim-bot {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 1080px;
+      height: 600px;
+      background: linear-gradient(0deg, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0) 100%);
+    }
+    .e3-header {
+      position: absolute;
+      left: 100px;
+      top: 295px;
+      width: 780px;
+    }
+    .e3-eyebrow {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: #ffd300;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .e3-title {
+      font-family: 'Oswald', sans-serif;
+      font-size: 92px;
+      font-weight: 700;
+      line-height: 0.98;
+      color: #ffffff;
+      text-transform: uppercase;
+      text-shadow: 0 6px 24px rgba(0, 0, 0, 0.78);
+    }
+    .e3-accent {
+      color: #ffd300;
+    }
+    .e3-caption-wrap {
+      position: absolute;
+      left: 140px;
+      top: 1135px;
+      width: 800px;
+      text-align: center;
+    }
+    .e3-caption {
+      font-family: 'Oswald', sans-serif;
+      font-size: 58px;
+      font-weight: 700;
+      line-height: 1.06;
+      color: #ffffff;
+      text-transform: uppercase;
+      -webkit-text-stroke: 3px #000000;
+      paint-order: stroke fill;
+      text-shadow: 0 6px 18px rgba(0, 0, 0, 0.9);
+    }
+  </style>
+
+  <div id="root" data-composition-id="escena3_flota" data-width="1080" data-height="1920">
+    <img id="e3-bg" class="e3-img" src="assets/foto_camioneta_1.jpg" data-layout-allow-overflow />
+    <div class="e3-scrim-top" data-layout-allow-overlap></div>
+    <div class="e3-scrim-bot" data-layout-allow-overlap></div>
+
+    <div id="e3-hdr" class="e3-header" data-layout-allow-overlap>
+      <div class="e3-eyebrow">— EN CADA ENTREGA</div>
+      <div class="e3-title">
+        SIEMPRE <span class="e3-accent">EN MARCHA</span>
+      </div>
+    </div>
+
+    <div id="e3-cap" class="e3-caption-wrap" data-layout-allow-overlap>
+      <div class="e3-caption">EL MOTOR DETRÁS DE <span class="e3-accent">CADA PEDIDO</span></div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo('#e3-bg', { scale: 1.04 }, { scale: 1.13, duration: 2.18, ease: 'none' }, 0);
+    tl.fromTo('#e3-hdr', { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.22, ease: 'power3.out' }, 0.05);
+    tl.fromTo('#e3-cap', { opacity: 0, y: 20, scale: 0.95 }, { opacity: 1, y: 0, scale: 1, duration: 0.22, ease: 'power3.out' }, 0.25);
+    window.__timelines['escena3_flota'] = tl;
+  </script>
+</template>
